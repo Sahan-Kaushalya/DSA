@@ -13,5 +13,22 @@ public class Test {
         System.out.println("Size of the array: " + arr.getSize());
 
         System.out.println(arr.toString());
+
+        System.out.println("Element at index 2: " + arr.get(2));
+        arr.set(2, 25);
+        System.out.println("Element at index 2 after setting: " + arr.get(2));
+
+        System.out.println("Element at index 5: " + arr.get(5));
+        arr.remove(5);
+        System.out.println("Element at index 5 after removal: " + arr.get(5));
+        System.out.println("Size of the array index 5 after removal: " + arr.getSize());
+
+        System.out.println(arr.toString());
+
+        arr.add(2, 15);
+        System.out.println("Element at index 2 after adding: " + arr.get(2));
+        System.out.println(arr.toString());
+        System.out.println("Size of the array: " + arr.getSize());
+
     }
 }
