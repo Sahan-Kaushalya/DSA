@@ -11,5 +11,7 @@ public class Test {
         arr.add(60);
 
         System.out.println("Size of the array: " + arr.getSize());
+
+        System.out.println(arr.toString());
     }
 }
