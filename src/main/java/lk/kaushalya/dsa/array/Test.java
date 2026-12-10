@@ -2,12 +2,14 @@ package lk.kaushalya.dsa.array;
 
 public class Test {
     public static void main(String[] args) {
-        Array array = new Array();
-        array.add(10);
-        array.add(20);
-        array.add(30);
-        array.add(40);
-        array.add(50);
-        array.add(60);
+        Array arr = new Array();
+        arr.add(10);
+        arr.add(20);
+        arr.add(30);
+        arr.add(40);
+        arr.add(50);
+        arr.add(60);
+
+        System.out.println("Size of the array: " + arr.getSize());
     }
 }
