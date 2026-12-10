@@ -64,6 +64,24 @@ public class Array {
 
     }
 
+    public int find(int value){
+       for (int i = 0; i < size; i++) {
+           if(data[i] == value){
+               return i;
+           }
+       }
+
+       return -1;
+    }
+
+    public void delete(int value){
+        int index = find(value);
+        System.out.println("Index of element " + value + ": " + index);
+        if (index != -1) {
+            remove(index);
+        }
+    }
+
     public int getSize() {
         return size;
     }
