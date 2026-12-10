@@ -38,5 +38,17 @@ public class Test {
         System.out.println(arr.toString());
         System.out.println("Size of the array: " + arr.getSize());
 
+        System.out.println("----------------------------------");
+        System.out.println("----------------------------------");
+        int index = arr.find(25);
+        if (index != -1) {
+            System.out.println("Element 25 found at index: " + index);
+        } else {
+            System.out.println("Element 25 not found in the array.");
+        }
+
+        arr.delete(25);
+        System.out.println("After deleting 25: " + arr.toString());
+        System.out.println("Size of the array: " + arr.getSize());
     }
 }
