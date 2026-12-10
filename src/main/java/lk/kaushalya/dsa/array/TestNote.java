@@ -7,7 +7,7 @@ public class TestNote {
 
     public static void main(String[] args) {
         TestNote test = new TestNote();
-        
+
         // Array length examples in different languages:
         // Java/C#/JavaScript -> arr.length (C# also supports arr.Length),
         // Python/Go -> len(arr),
