@@ -13,31 +13,32 @@ public class Array {
     public void add(int value) {
         if (size < capacity) {
             data[size++] = value;
+        }else{
+            throw new IllegalStateException("Array is full. Cannot add more elements.");
         }
     }
 
     public int get(int index) {
 
-        if (index < 0 || index > size) {
+        if (index < 0 || index >= size) {
             throw new ArrayIndexOutOfBoundsException("Invalid Index: " + index + ", Size: " + size);
         }
         return data[index];
     }
 
     public void set(int index, int value) {
-        if (index < 0 || index > size) {
+        if (index < 0 || index >= size) {
             throw new ArrayIndexOutOfBoundsException("Invalid Index: " + index + ", Size: " + size);
         }
         data[index] = value;
     }
 
     public void remove(int index) {
-
-        if (index < 0 || index > size) {
+        if (index < 0 || index >= size) {
             throw new ArrayIndexOutOfBoundsException("Invalid Index: " + index + ", Size: " + size);
         }
 
-        for (int i = 0; i < size - 1; i++) {
+        for (int i = index; i < size - 1; i++) {
             data[i] = data[i + 1];
         }
 
