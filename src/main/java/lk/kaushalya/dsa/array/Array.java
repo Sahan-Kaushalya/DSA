@@ -16,6 +16,52 @@ public class Array {
         }
     }
 
+    public int get(int index) {
+
+        if (index < 0 || index > size) {
+            throw new ArrayIndexOutOfBoundsException("Invalid Index: " + index + ", Size: " + size);
+        }
+        return data[index];
+    }
+
+    public void set(int index, int value) {
+        if (index < 0 || index > size) {
+            throw new ArrayIndexOutOfBoundsException("Invalid Index: " + index + ", Size: " + size);
+        }
+        data[index] = value;
+    }
+
+    public void remove(int index) {
+
+        if (index < 0 || index > size) {
+            throw new ArrayIndexOutOfBoundsException("Invalid Index: " + index + ", Size: " + size);
+        }
+
+        for (int i = 0; i < size - 1; i++) {
+            data[i] = data[i + 1];
+        }
+
+        size--;
+    }
+
+    public void add(int index, int value) {
+        if (size >= capacity) {
+            throw new IllegalStateException("Array is full. Cannot add more elements.");
+
+        }
+
+        if (index < 0 || index > size) {
+            throw new ArrayIndexOutOfBoundsException("Invalid Index: " + index + ", Size: " + size);
+        }
+
+        for (int i = size; i > index; i--) {
+            data[i] = data[i - 1];
+        }
+        data[index] = value;
+        size++;
+
+    }
+
     public int getSize() {
         return size;
     }
