@@ -29,6 +29,14 @@ public class Test {
         System.out.println("Element at index 2 after adding: " + arr.get(2));
         System.out.println(arr.toString());
         System.out.println("Size of the array: " + arr.getSize());
+        arr.add(0, 100);
+        System.out.println(arr.toString());
+        System.out.println("Size of the array: " + arr.getSize());
+        System.out.println("----------------------------------");
+        arr.remove(3);
+        arr.remove(5);
+        System.out.println(arr.toString());
+        System.out.println("Size of the array: " + arr.getSize());
 
     }
 }

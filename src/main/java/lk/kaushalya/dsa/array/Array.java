@@ -20,20 +20,21 @@ public class Array {
 
     public int get(int index) {
 
-        if (index < 0 || index >= size) {
+        if (index < 0 || index > size) {
             throw new ArrayIndexOutOfBoundsException("Invalid Index: " + index + ", Size: " + size);
         }
         return data[index];
     }
 
     public void set(int index, int value) {
-        if (index < 0 || index >= size) {
+        if (index < 0 || index > size) {
             throw new ArrayIndexOutOfBoundsException("Invalid Index: " + index + ", Size: " + size);
         }
         data[index] = value;
     }
 
     public void remove(int index) {
+
         if (index < 0 || index >= size) {
             throw new ArrayIndexOutOfBoundsException("Invalid Index: " + index + ", Size: " + size);
         }
