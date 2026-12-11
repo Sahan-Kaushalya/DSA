@@ -7,7 +7,7 @@ public class Stack {
     private int TOP;
 
     public Stack() {
-        this.capacity = 10;
+        this.capacity = 5;
         this.data = new int[capacity];
         this.TOP = -1;
     }
@@ -22,7 +22,8 @@ public class Stack {
 
     public void push(int value){
         if(isFull()){
-            throw new StackOverflowError("Stack is full");
+            // throw new StackOverflowError("Stack is full");
+            resize();
         }
         // data[++TOP] = value;
         TOP++;
@@ -48,6 +49,17 @@ public class Stack {
             return -1;
         }
         return data[TOP];
+    }
+
+    private void resize(){
+        System.out.println("Resizing stack from capacity " + capacity + " to " + (capacity * 2));
+        capacity = capacity * 2;
+        int[] newData = new int[capacity];
+        for(int i = 0; i <= TOP; i++){
+            newData[i] = data[i];
+        }
+        System.out.println("Resized stack: " + java.util.Arrays.toString(newData));
+        data = newData;
     }
 
     @Override
