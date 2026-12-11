@@ -48,4 +48,11 @@ public class Queue {
         }
         return value;
     }
+
+    public int peek() {
+        if(isEmpty()){
+            throw new IllegalStateException("Queue is empty");
+        }
+        return data[FRONT];
+    }
 }
