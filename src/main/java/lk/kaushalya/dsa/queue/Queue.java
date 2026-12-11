@@ -31,6 +31,7 @@ public class Queue {
         }
         REAR++;
         data[REAR] = value;
+        System.out.println("ENQUEUE: FRONT: " + FRONT + ", REAR: " + REAR + ", VALUE: " + value);
     }
 
     public int dequeue() {
@@ -46,6 +47,7 @@ public class Queue {
         } else {
             FRONT++;
         }
+        System.out.println("DEQUEUE: FRONT: " + FRONT + ", REAR: " + REAR);
         return value;
     }
 

@@ -13,8 +13,7 @@ public class Test {
         System.out.println(queue.dequeue()); // Output: 10
         System.out.println(queue.dequeue()); // Output: 20
         System.out.println(queue.dequeue()); // Output: 30
-        System.out.println(queue.dequeue()); // Output: 40
-        System.out.println(queue.dequeue()); // Output: 50
+
         System.out.println("-----------------------------");
 
         queue.enqueue(60);
