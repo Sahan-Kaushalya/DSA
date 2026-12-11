@@ -18,5 +18,11 @@ public class Test {
         System.out.println("Stack is empty: " + s.isEmpty());
         System.out.println("Stack is full: " + s.isFull());
         System.out.println("Stack after popping: " + s.toString());
+
+        s.push(70);
+        s.push(80);
+        s.push(90);
+
+        System.out.println("Stack after pushing: " + s.toString());
     }
 }
