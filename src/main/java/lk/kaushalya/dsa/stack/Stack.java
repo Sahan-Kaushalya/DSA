@@ -52,13 +52,12 @@ public class Stack {
     }
 
     private void resize(){
-        System.out.println("Resizing stack from capacity " + capacity + " to " + (capacity * 2));
         capacity = capacity * 2;
         int[] newData = new int[capacity];
         for(int i = 0; i <= TOP; i++){
             newData[i] = data[i];
         }
-        System.out.println("Resized stack: " + java.util.Arrays.toString(newData));
+
         data = newData;
     }
 
