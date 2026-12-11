@@ -1,4 +1,51 @@
 package lk.kaushalya.dsa.queue;
 
 public class Queue {
+    private int [] data;
+    private int capacity;
+    private int FRONT;
+    private int REAR;
+
+    public Queue() {
+        this.capacity = 10;
+        this.data = new int[capacity];
+        this.FRONT = -1;
+        this.REAR = -1;
+    }
+
+    public boolean isFull() {
+        return REAR == capacity -1;
+    }
+
+    public boolean isEmpty() {
+        return FRONT == -1;
+    }
+
+    public void enqueue(int value) {
+        if(isFull()){
+            throw new IllegalStateException("Queue is full");
+        }
+
+        if(isEmpty()){
+            FRONT = 0;
+        }
+        REAR++;
+        data[REAR] = value;
+    }
+
+    public int dequeue() {
+
+        if(isEmpty()){
+            throw new IllegalStateException("Queue is empty");
+        }
+        int value = data[FRONT];
+
+        if(FRONT == REAR){
+            FRONT = -1;
+            REAR = -1;
+        } else {
+            FRONT++;
+        }
+        return value;
+    }
 }
