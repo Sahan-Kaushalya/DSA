@@ -8,6 +8,8 @@ public class Test {
         s.push(30);
         s.push(40);
         s.push(50);
+        System.out.println("Stack popping: " + s.toString());
+
         s.push(60);
 
         System.out.println("Stack before popping: " + s.toString());
@@ -23,6 +25,11 @@ public class Test {
         s.push(80);
         s.push(90);
 
+        System.out.println("Stack after pushing: " + s.toString());
+        s.push(100);
+        s.push(200);
+        System.out.println("Stack after pushing: " + s.toString());
+        s.push(200);
         System.out.println("Stack after pushing: " + s.toString());
     }
 }
