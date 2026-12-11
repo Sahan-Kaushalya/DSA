@@ -7,7 +7,7 @@ public class Queue {
     private int REAR;
 
     public Queue() {
-        this.capacity = 10;
+        this.capacity = 5;
         this.data = new int[capacity];
         this.FRONT = -1;
         this.REAR = -1;
