@@ -1,8 +1,8 @@
 package lk.kaushalya.dsa.queue;
 
-public class Test {
+public class TestSimple {
     public static void main(String[] args) {
-        Queue queue = new Queue();
+        SimpleQueue queue = new SimpleQueue();
         queue.enqueue(10);
         queue.enqueue(20);
         queue.enqueue(30);

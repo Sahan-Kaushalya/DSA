@@ -1,12 +1,12 @@
 package lk.kaushalya.dsa.queue;
 
-public class Queue {
+public class SimpleQueue {
     private int [] data;
     private int capacity;
     private int FRONT;
     private int REAR;
 
-    public Queue() {
+    public SimpleQueue() {
         this.capacity = 5;
         this.data = new int[capacity];
         this.FRONT = -1;
