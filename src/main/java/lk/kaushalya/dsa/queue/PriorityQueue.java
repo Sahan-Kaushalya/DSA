@@ -30,5 +30,41 @@ public class PriorityQueue {
             throw new IllegalStateException("Queue is full");
         }
 
+        data[size] = value;
+        priorities[size] = priority;
+        size++;
+    }
+
+    public int dequeue() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Queue is empty");
+        }
+
+        int highestPriorityIndex = 0;
+        for (int i = 0; i < size; i++) {
+            if(priorities[i] < priorities[highestPriorityIndex]) {
+                highestPriorityIndex = i;
+
+            }
+        }
+
+        int value = data[highestPriorityIndex];
+
+        for (int i = highestPriorityIndex; i < size - 1; i++) {
+            data[i] = data[i + 1];
+            priorities[i] = priorities[i + 1];
+        }
+        size--;
+        return value;
+    }
+
+    @Override
+    public String toString() {
+        return "PriorityQueue{" +
+                "data=" + java.util.Arrays.toString(data) +
+                ", priorities=" + java.util.Arrays.toString(priorities) +
+                ", size=" + size +
+                ", CAPACITY=" + CAPACITY +
+                '}';
     }
 }
