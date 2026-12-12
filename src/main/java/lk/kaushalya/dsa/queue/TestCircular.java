@@ -9,16 +9,15 @@ public class TestCircular {
         queue.enqueue(40);
         queue.enqueue(50);
 
-        System.out.println(queue.dequeue());
-        System.out.println(queue.dequeue());
-        System.out.println(queue.dequeue());
-        System.out.println(queue.dequeue());
-        System.out.println(queue.toString());
+        System.out.println();
+        System.out.println(queue.dequeue()); // Output: 10
+        System.out.println(queue.dequeue()); // Output: 20
+        System.out.println(queue.dequeue()); // Output: 30
+
+        System.out.println("-----------------------------");
 
         queue.enqueue(60);
-        queue.enqueue(70);
-
         System.out.println(queue.dequeue());
-        System.out.println(queue.toString());
+
     }
 }
