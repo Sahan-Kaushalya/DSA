@@ -48,7 +48,7 @@ public class CircularQueue {
         }
 
         REAR = (REAR + 1) % CAPACITY;
-        data[FRONT] = value;
+        data[REAR] = value;
 
         System.out.println("ENQUEUE: FRONT: " + FRONT + ", REAR: " + REAR + ", VALUE: " + value);
     }
@@ -82,11 +82,17 @@ public class CircularQueue {
 
     @Override
     public String toString() {
-        return "CircularQueue{" +
-                "data=" + java.util.Arrays.toString(data) +
-                ", FRONT=" + FRONT +
-                ", REAR=" + REAR +
-                ", CAPACITY=" + CAPACITY +
-                '}';
+        StringBuilder sb = new StringBuilder();
+        sb.append("CircularQueue [");
+        int currentSize = getSize();
+        for (int i = 0; i < currentSize; i++) {
+            int index = (FRONT + i) % CAPACITY;
+            sb.append(data[index]);
+            if (i < currentSize - 1) {
+                sb.append(", ");
+            }
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }
