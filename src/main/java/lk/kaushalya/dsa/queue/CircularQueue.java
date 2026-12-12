@@ -4,7 +4,6 @@ public class CircularQueue {
     private int[] data;
     private int FRONT;
     private int REAR;
-    private int SIZE;
     private int CAPACITY;
 
     public CircularQueue() {
@@ -12,10 +11,13 @@ public class CircularQueue {
         this.data = new int[CAPACITY];
         this.FRONT = -1;
         this.REAR = -1;
-        this.SIZE = 0;
     }
 
     public boolean isFull() {
+        // The queue is full if the next position of REAR is equal to FRONT
+        // This means that if we increment REAR and take modulo with CAPACITY, it should equal FRONT
+        // For example, if CAPACITY is 5, and REAR is 4, then (REAR + 1) % CAPACITY = 0
+        // If FRONT is also 0, then the queue is full
         return (REAR + 1) % CAPACITY == FRONT;
     }
 
@@ -23,42 +25,56 @@ public class CircularQueue {
         return FRONT == -1;
     }
 
+    public int getSize(){
+        if(isEmpty()){
+            return 0;
+        }
+
+        if(FRONT <= REAR){
+            return REAR - FRONT + 1;
+        }
+
+        return (CAPACITY - FRONT) + (REAR + 1);
+
+    }
+
     public void enqueue(int value) {
         if (isFull()) {
             throw new IllegalStateException("Queue is full");
         }
 
-        if(isEmpty()){
-            FRONT =0;
+        if (isEmpty()) {
+            FRONT = 0;
         }
-        REAR++;
-        data[REAR % CAPACITY] = value;
-        SIZE++;
+
+        REAR = (REAR + 1) % CAPACITY;
+        data[FRONT] = value;
+
         System.out.println("ENQUEUE: FRONT: " + FRONT + ", REAR: " + REAR + ", VALUE: " + value);
     }
 
     public int dequeue() {
 
-        if(isEmpty()){
+        if (isEmpty()) {
             throw new IllegalStateException("Queue is empty");
         }
 
-        int value = data[FRONT % CAPACITY];
+        int value = data[FRONT];
 
-        if(FRONT == REAR){
-            FRONT =-1;
-            REAR =-1;
+        if (FRONT == REAR) {
+            FRONT = -1;
+            REAR = -1;
 
-        }else {
-            FRONT++;
+        } else {
+            FRONT = (FRONT + 1) % CAPACITY;
         }
-        SIZE--;
-        System.out.println("DEQUEUE: FRONT: " + FRONT + ", REAR: " + REAR);
+
+        System.out.println("DEQUEUE: FRONT: " + FRONT + ", REAR: " + REAR + ", VALUE: " + value);
         return value;
     }
 
     public int peek() {
-        if(isEmpty()){
+        if (isEmpty()) {
             throw new IllegalStateException("Queue is empty");
         }
         return data[FRONT];
@@ -70,7 +86,6 @@ public class CircularQueue {
                 "data=" + java.util.Arrays.toString(data) +
                 ", FRONT=" + FRONT +
                 ", REAR=" + REAR +
-                ", SIZE=" + SIZE +
                 ", CAPACITY=" + CAPACITY +
                 '}';
     }
