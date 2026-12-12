@@ -25,12 +25,12 @@ public class CircularQueue {
         return FRONT == -1;
     }
 
-    public int getSize(){
-        if(isEmpty()){
+    public int getSize() {
+        if (isEmpty()) {
             return 0;
         }
 
-        if(FRONT <= REAR){
+        if (FRONT <= REAR) {
             return REAR - FRONT + 1;
         }
 
