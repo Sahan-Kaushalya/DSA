@@ -121,11 +121,22 @@ public class Deque {
 
     @Override
     public String toString() {
-        return "Deque{" +
-                "data=" + java.util.Arrays.toString(data) +
-                ", CAPACITY=" + CAPACITY +
-                ", FRONT=" + FRONT +
-                ", REAR=" + REAR +
-                '}';
+        if(isEmpty()) {
+            return "[]";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("[");
+        int i = FRONT;
+        while (true) {
+            sb.append(data[i]);
+            if (i == REAR) {
+                break;
+            }
+            sb.append(", ");
+            i = (i + 1) % CAPACITY;
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }
