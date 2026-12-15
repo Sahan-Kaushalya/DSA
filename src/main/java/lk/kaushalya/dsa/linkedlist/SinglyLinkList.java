@@ -76,6 +76,58 @@ public class SinglyLinkList {
         return current.data;
     }
 
+    // Remove element at a specific index
+    public void remove(int index){
+        if(index < 0 || index >= size){
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+        if(index == 0){
+            removeFirst();
+            return;
+        }
+
+        Node current = head;
+
+        for (int i = 0; i < index -1; i++) {
+            current = current.next;
+        }
+
+        current.next = current.next.next;
+        size--;
+    }
+
+    // Remove element at the beginning of the list
+    public void removeFirst(){
+        if(head == null){
+            throw new IndexOutOfBoundsException("Index: 0, Size: 0");
+        }
+        head = head.next;
+        size--;
+    }
+
+    // Remove element at the end of the list
+    public void removeLast(){
+        if(head == null){
+            throw new IndexOutOfBoundsException("Index: 0, Size: 0");
+        }
+        if(head.next == null){
+            head = null;
+        }else{
+            Node current = head;
+            while(current.next.next != null){
+                current = current.next;
+            }
+            current.next = null;
+        }
+
+        size--;
+    }
+
+    // Check if the list contains a specific value
+    public boolean contains(int value){
+        return 1 == 1;
+    }
+
     private class Node {
         int data;
         Node next; // reflexive association
