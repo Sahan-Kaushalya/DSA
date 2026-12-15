@@ -14,7 +14,7 @@ public class Deque {
     }
 
     private boolean isFull() {
-        return (REAR +1) % CAPACITY == FRONT;
+        return (REAR + 1) % CAPACITY == FRONT;
     }
 
     private boolean isEmpty() {
@@ -28,8 +28,104 @@ public class Deque {
         if (REAR >= FRONT) {
             return REAR - FRONT + 1;
         } else {
-            return CAPACITY - FRONT + REAR + 1;
+            return (CAPACITY - FRONT) + (REAR + 1);
         }
     }
 
+    public void insertFront(int value) {
+        if (isFull()) {
+            throw new IllegalStateException("Deque is full");
+        }
+
+        if (isEmpty()) {
+            FRONT = 0;
+            REAR = 0;
+        } else {
+            // example: if FRONT is 0, then (0 - 1 + 10) % 10 = 9, which is the last index of the array
+            //  if FRONT is 5, then (5 - 1 + 10) % 10 = 4, which is the previous index of the array
+            FRONT = (FRONT - 1 + CAPACITY) % CAPACITY;
+        }
+
+        data[FRONT] = value;
+    }
+
+    public void insertRear(int value) {
+        if (isFull()) {
+            throw new IllegalStateException("Deque is full");
+        }
+
+        if (isEmpty()) {
+            FRONT = 0;
+            REAR = 0;
+        } else {
+            // example: if REAR is 9, then (9 + 1) % 10 = 0, which is the first index of the array
+            //  if REAR is 5, then (5 + 1) % 10 = 6, which is the next index of the array
+            REAR = (REAR + 1) % CAPACITY;
+        }
+
+        data[REAR] = value;
+    }
+
+    public int deleteFront() {
+        if (isFull()) {
+            throw new IllegalStateException("Deque is full");
+        }
+
+        int value = data[FRONT];
+
+        if(FRONT == REAR) {
+            FRONT = -1;
+            REAR = -1;
+        } else {
+            FRONT = (FRONT + 1) % CAPACITY;
+
+        }
+
+        return value;
+    }
+
+    public int deleteRear() {
+
+        if (isFull()) {
+            throw new IllegalStateException("Deque is full");
+        }
+
+        int value = data[REAR];
+
+        if(FRONT == REAR) {
+            FRONT = -1;
+            REAR = -1;
+        } else {
+            // example: if REAR is 0, then (0 - 1 + 10) % 10 = 9, which is the last index of the array
+            //  if REAR is 5, then (5 - 1 + 10) % 10 = 4, which is the previous index of the array
+            REAR = (REAR - 1 + CAPACITY) % CAPACITY;
+
+        }
+
+        return value;
+    }
+
+    public int peekFront() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Deque is empty");
+        }
+        return data[FRONT];
+    }
+
+    public  int peekRear() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Deque is empty");
+        }
+        return data[REAR];
+    }
+
+    @Override
+    public String toString() {
+        return "Deque{" +
+                "data=" + java.util.Arrays.toString(data) +
+                ", CAPACITY=" + CAPACITY +
+                ", FRONT=" + FRONT +
+                ", REAR=" + REAR +
+                '}';
+    }
 }
