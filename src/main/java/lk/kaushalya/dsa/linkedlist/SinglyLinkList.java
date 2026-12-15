@@ -27,6 +27,30 @@ public class SinglyLinkList {
         size++;
     }
 
+    // Add element at a specific index in the list
+    public  void add(int value,int index){
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+
+        if(index == 0){
+            addFirst(value);
+            return;
+        }
+
+        Node newNode = new Node(value);
+        Node current = head;
+
+        for (int i = 0; i < index - 1; i++) {
+            current = current.next;
+        }
+
+        newNode.next = current.next;
+        current.next = newNode;
+
+        size++;
+    }
+
     // Add element to the beginning of the list
     public void addFirst(int value) {
         Node newNode = new Node(value);
