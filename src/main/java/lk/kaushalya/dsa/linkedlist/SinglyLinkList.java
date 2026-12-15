@@ -2,6 +2,56 @@ package lk.kaushalya.dsa.linkedlist;
 
 public class SinglyLinkList {
 
+    private Node head; // head of the list
+    private int size;
+
+    // Add element to the end of the list
+    public void add(int value) {
+        Node newNode = new Node(value);
+        if (head == null) {
+            head = newNode;
+        } else {
+            /*
+             * Add the new node to the end of the list
+             * when the list is not empty, we need to traverse the list to find
+             * the last node and then set its next pointer to the new node.
+             */
+            Node current = head;
+
+            while (current.next != null) {
+                current = current.next;
+            }
+            current.next = newNode;
+        }
+
+        size++;
+    }
+
+    // Add element to the beginning of the list
+    public void addFirst(int value) {
+        Node newNode = new Node(value);
+
+        newNode.next = head;
+        head = newNode;
+
+        size++;
+    }
+
+    // Read element at a specific index
+    public int get(int index) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+
+        Node current = head;
+
+        for (int i = 0; i < index; i++) {
+            current = current.next;
+        }
+
+        return current.data;
+    }
+
     private class Node {
         int data;
         Node next; // reflexive association
