@@ -57,4 +57,22 @@ public class SimpleQueue {
         }
         return data[FRONT];
     }
+
+    @Override
+    public String toString() {
+        if(isEmpty()){
+            return "[]";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("[");
+        for (int i = FRONT; i <= REAR; i++) {
+            sb.append(data[i]);
+            if (i < REAR) {
+                sb.append(", ");
+            }
+        }
+        sb.append("]");
+        return sb.toString();
+    }
 }

@@ -60,11 +60,19 @@ public class PriorityQueue {
 
     @Override
     public String toString() {
-        return "PriorityQueue{" +
-                "data=" + java.util.Arrays.toString(data) +
-                ", priorities=" + java.util.Arrays.toString(priorities) +
-                ", size=" + size +
-                ", CAPACITY=" + CAPACITY +
-                '}';
+        if(isEmpty()){
+            return "[]";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("[");
+        for (int i = 0; i < size; i++) {
+            sb.append(data[i]).append("(").append(priorities[i]).append(")");
+            if (i < size - 1) {
+                sb.append(", ");
+            }
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }
