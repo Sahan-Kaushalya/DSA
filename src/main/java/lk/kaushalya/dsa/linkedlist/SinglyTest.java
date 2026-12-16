@@ -3,6 +3,7 @@ package lk.kaushalya.dsa.linkedlist;
 public class SinglyTest {
     public static void main(String[] args) {
         SinglyLinkList list = new SinglyLinkList();
+        System.out.println("Is empty: " + list.isEmpty());
 
         list.add(10);
         list.add(20);
@@ -27,6 +28,10 @@ public class SinglyTest {
 
         list.remove(2);
         System.out.println(list);
+
+        System.out.println("Contains 20: " + list.contains(20));
+        System.out.println("Is empty: " + list.isEmpty());
+
 
     }
 }

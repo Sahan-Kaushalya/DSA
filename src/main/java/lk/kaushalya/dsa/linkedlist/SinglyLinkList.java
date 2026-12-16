@@ -5,6 +5,14 @@ public class SinglyLinkList {
     private Node head; // head of the list
     private int size;
 
+    public int getSize() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return head == null;
+    }
+
     // Add element to the end of the list
     public void add(int value) {
         Node newNode = new Node(value);
@@ -125,7 +133,15 @@ public class SinglyLinkList {
 
     // Check if the list contains a specific value
     public boolean contains(int value){
-        return 1 == 1;
+        Node current = head;
+
+        while (current != null) {
+            if (current.data == value) {
+                return true;
+            }
+            current = current.next;
+        }
+        return false;
     }
 
     private class Node {
