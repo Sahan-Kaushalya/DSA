@@ -1,6 +1,6 @@
 package lk.kaushalya.dsa.linkedlist;
 
-public class SinglyLinkList {
+public class SinglyLinkedList {
 
     private Node head; // head of the list
     private int size;
