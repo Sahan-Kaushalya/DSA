@@ -20,7 +20,7 @@ public class DoublyLinkedList {
         Size++;
     }
 
-    private Object get(int index) {
+    public Object get(int index) {
         if (index < 0 || index >= Size) {
             throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + Size);
         }
@@ -34,16 +34,16 @@ public class DoublyLinkedList {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder("[");
+        StringBuilder sb = new StringBuilder("[ ");
         Node current = head;
         while (current != null) {
             sb.append(current.data);
             if (current.next != null) {
-                sb.append("-->");
+                sb.append(" --> ");
             }
             current = current.next;
         }
-        sb.append("]");
+        sb.append(" ]");
         return sb.toString();
     }
 
