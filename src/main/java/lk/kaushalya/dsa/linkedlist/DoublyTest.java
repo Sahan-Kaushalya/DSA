@@ -20,6 +20,17 @@ public class DoublyTest {
 
         list.add(25, 4);
         System.out.println("After adding 25 at index 4: " + list.toString());
+        list.remove(2);
+        System.out.println("After removing element at index 2: " + list.toString());
+
+        list.removeFirst();
+        System.out.println("After removing the first element: " + list.toString());
+
+        list.removeLast();
+        System.out.println("After removing the last element: " + list.toString());
+
+        System.out.println("List contains 20: " + list.contains(20));
+        System.out.println("List contains 100: " + list.contains(100));
 
         DoublyLinkedList<String> list2 = new DoublyLinkedList<>();
         System.out.println();
@@ -27,6 +38,7 @@ public class DoublyTest {
         list2.add("Amal Perera");
         list2.add("Kamal Silva");
         list2.add("Nimal Fernando");
+        list2.add("Yohan Silva");
         System.out.println("Element at index 1: " + list2.get(1));
         System.out.println(list2.toString());
 
@@ -36,6 +48,18 @@ public class DoublyTest {
         list2.add("Ruwan Jayawardena", 2);
         System.out.println("After adding 'Ruwan Jayawardena' at index 2: " + list2.toString());
 
+        list2.removeFirst();
+        System.out.println("After removing the first element: " + list2.toString());
+
+        list2.removeFirst();
+        System.out.println("After removing the first element: " + list2.toString());
+
+        list2.remove(3);
+        System.out.println("After removing the last element: " + list2.toString());
+
+        System.out.println("List contains 'Amal Perera': " + list2.contains("Amal Perera"));
+        System.out.println("List contains 'Sunil Jayasinghe': " + list2.contains("Sunil Jayasinghe"));
+        
 //        DoublyLinkedList list = new DoublyLinkedList();
 //        list.add(10);
 //        list.add("ABC");

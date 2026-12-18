@@ -1,5 +1,7 @@
 package lk.kaushalya.dsa.linkedlist;
 
+import java.util.Objects;
+
 public class DoublyLinkedList<T> {
 
     private Node head;
@@ -136,14 +138,14 @@ public class DoublyLinkedList<T> {
     public boolean contains(T value) {
         Node current = head;
         while (current != null) {
-            if (current.data.equals(value)) {
+            if (Objects.equals(current.data, value)) {
                 return true;
             }
             current = current.next;
         }
         return false;
     }
-    
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder("[ ");
