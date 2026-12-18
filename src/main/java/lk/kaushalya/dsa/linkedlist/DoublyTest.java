@@ -32,6 +32,8 @@ public class DoublyTest {
         System.out.println("List contains 20: " + list.contains(20));
         System.out.println("List contains 100: " + list.contains(100));
 
+        /* Testing with Strings */
+
         DoublyLinkedList<String> list2 = new DoublyLinkedList<>();
         System.out.println();
         System.out.println("Adding names to the list:");
@@ -58,33 +60,35 @@ public class DoublyTest {
         System.out.println("After removing the last element: " + list2.toString());
 
         System.out.println("List contains 'Amal Perera': " + list2.contains("Amal Perera"));
-        System.out.println("List contains 'Sunil Jayasinghe': " + list2.contains("Sunil Jayasinghe"));
-        
-//        DoublyLinkedList list = new DoublyLinkedList();
-//        list.add(10);
-//        list.add("ABC");
-//        list.add(false);
-//        list.add(3.14);
-//        list.add(new Student("Alice", 20));
-//        System.out.println("Element at index 1: " + list.get(1));
-//        System.out.println(list.toString());
-//
-//        /* Print all elements in the list */
-//        /*
-//         * The list contains elements of different types: Integer, String, Boolean,
-//         * Double, and Student. We will check the type of each element and print
-//         * accordingly.
-//         */
-//        System.out.println("All elements in the list:");
-//        for (int i = 0; i < 5; i++) {
-//            Object o = list.get(i);
-//            if (o instanceof Student) {
-//                Student s = (Student) o;
-//                System.out.println("Student Name: " + s.getName());
-//            } else {
-//                System.out.println("Element at index " + i + ": " + o);
-//            }
-//        }
+        System.out.println("List contains 'Ruwan Jayawardena': " + list2.contains("Ruwan Jayawardena"));
+
+        DoublyLinkedList listAny = new DoublyLinkedList();
+        System.out.println();
+        System.out.println("Adding elements of different types to the list:");
+        listAny.add(10);
+        listAny.add("ABC");
+        listAny.add(false);
+        listAny.add(3.14);
+        listAny.add(new Student("Alice", 20));
+        System.out.println("Element at index 1: " + listAny.get(1));
+        System.out.println(listAny.toString());
+
+        /* Print all elements in the list */
+        /*
+         * The list contains elements of different types: Integer, String, Boolean,
+         * Double, and Student. We will check the type of each element and print
+         * accordingly.
+         */
+        System.out.println("All elements in the list:");
+        for (int i = 0; i < 5; i++) {
+            Object o = listAny.get(i);
+            if (o instanceof Student) {
+                Student s = (Student) o;
+                System.out.println("Student Name: " + s.getName());
+            } else {
+                System.out.println("Element at index " + i + ": " + o);
+            }
+        }
     }
 
 }
