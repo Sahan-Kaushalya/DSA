@@ -1,28 +1,62 @@
 package lk.kaushalya.dsa.linkedlist;
 
-public class DoublyLinkedList {
+public class DoublyLinkedList<T> {
 
     private Node head;
-    private int Size;
+    private Node tail;
+    private int size;
 
-    public void add(Object value) {
-        Node node = new Node(value);
+    public void add(T value) {
+        Node newNode = new Node(value);
         if (head == null) {
-            head = node;
+            head = tail = newNode;
         } else {
-            Node current = head;
-            while (current.next != null) {
-                current = current.next;
-            }
-            current.next = node;
-            node.previous = current;
+            tail.next =newNode;
+            newNode.previous =tail;
+            tail=newNode;
         }
-        Size++;
+        size++;
     }
 
+    public void addFirst(T value) {
+        Node newNode = new Node(value);
+        if (head == null) {
+            head = tail = newNode;
+        } else {
+            newNode.next = head;
+            head.previous = newNode;
+            head = newNode;
+        }
+        size++;
+    }
+
+    public void add(T value,int index){
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+
+        if(index == 0){
+            addFirst(value);
+            return;
+        }
+
+        Node newNode = new Node(value);
+        Node current = head;
+        for (int i = 0; i < index - 1; i++) {
+            current = current.next;
+        }
+
+        newNode.next = current.next;
+        current.next.previous = newNode;
+
+        current.next = newNode;
+        newNode.previous = current;
+
+        size++;
+    }
     public Object get(int index) {
-        if (index < 0 || index >= Size) {
-            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + Size);
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
         }
         Node current = head;
         for (int i = 0; i < index; i++) {
@@ -48,11 +82,11 @@ public class DoublyLinkedList {
     }
 
     private class Node {
-        Object data;
+        T data;
         Node next;
         Node previous;
 
-        public Node(Object data) {
+        public Node(T data) {
             this.data = data;
             this.next = null;
             this.previous = null;
