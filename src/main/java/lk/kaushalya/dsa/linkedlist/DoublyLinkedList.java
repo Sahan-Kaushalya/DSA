@@ -75,16 +75,75 @@ public class DoublyLinkedList<T> {
         return current;
     }
 
-    public Object get(int index) {
+    public T get(int index) {
         if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
         }
 
-        Node current = getNode(index);
-
-        return current.data;
+        return getNode(index).data;
     }
 
+    public void removeFirst() {
+        if (head == null) {
+            throw new IllegalStateException("List is empty");
+        }
+        if (head == tail) {
+            head = tail = null;
+        } else {
+            head = head.next;
+            head.previous = null;
+        }
+
+        size--;
+    }
+
+    public void removeLast() {
+        if (tail == null) {
+            throw new IllegalStateException("List is empty");
+        }
+        if (head == tail) {
+            head = tail = null;
+        } else {
+            tail = tail.previous;
+            tail.next = null;
+        }
+
+        size--;
+    }
+
+    public void remove(int index) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+
+        if (index == 0) {
+            removeFirst();
+            return;
+        }
+
+        if (index == size - 1) {
+            removeLast();
+            return;
+        }
+
+        Node current = getNode(index);
+        current.previous.next = current.next;
+        current.next.previous = current.previous;
+
+        size--;
+    }
+
+    public boolean contains(T value) {
+        Node current = head;
+        while (current != null) {
+            if (current.data.equals(value)) {
+                return true;
+            }
+            current = current.next;
+        }
+        return false;
+    }
+    
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder("[ ");
