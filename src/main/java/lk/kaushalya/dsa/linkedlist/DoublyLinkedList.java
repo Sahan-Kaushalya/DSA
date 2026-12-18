@@ -11,9 +11,9 @@ public class DoublyLinkedList<T> {
         if (head == null) {
             head = tail = newNode;
         } else {
-            tail.next =newNode;
-            newNode.previous =tail;
-            tail=newNode;
+            tail.next = newNode;
+            newNode.previous = tail;
+            tail = newNode;
         }
         size++;
     }
@@ -30,38 +30,57 @@ public class DoublyLinkedList<T> {
         size++;
     }
 
-    public void add(T value,int index){
+    public void add(T value, int index) {
         if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
         }
 
-        if(index == 0){
+        if (index == 0) {
             addFirst(value);
             return;
         }
 
-        Node newNode = new Node(value);
-        Node current = head;
-        for (int i = 0; i < index - 1; i++) {
-            current = current.next;
+        if (index == size) {
+            add(value);
+            return;
         }
+        Node current = getNode(index);
+        Node newNode = new Node(value);
 
-        newNode.next = current.next;
-        current.next.previous = newNode;
+        newNode.previous = current.previous;
+        newNode.next = current;
 
-        current.next = newNode;
-        newNode.previous = current;
+        current.previous.next = newNode;
+        current.previous = newNode;
 
         size++;
     }
+
+    private Node getNode(int index) {
+        Node current;
+
+        if (index < size / 2) {
+            current = head;
+            for (int i = 0; i < index; i++) {
+                current = current.next;
+            }
+
+        } else {
+            current = tail;
+            for (int i = size - 1; i > index; i--) {
+                current = current.previous;
+            }
+        }
+
+        return current;
+    }
+
     public Object get(int index) {
         if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
         }
-        Node current = head;
-        for (int i = 0; i < index; i++) {
-            current = current.next;
-        }
+
+        Node current = getNode(index);
 
         return current.data;
     }
