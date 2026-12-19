@@ -1,5 +1,7 @@
 package lk.kaushalya.dsa.linkedlist;
 
+import java.util.Objects;
+
 public class SinglyCircularLinkedList<T> {
 
     private Node head;
@@ -142,13 +144,18 @@ public class SinglyCircularLinkedList<T> {
     }
 
     public boolean contains(T value) {
+        if (head == null) {
+            return false;
+        }
+
         Node current = head;
-        for (int i = 0; i < size; i++) {
-            if (current.data.equals(value)) {
+        do {
+            if (Objects.equals(current.data, value)) {
                 return true;
             }
             current = current.next;
-        }
+        } while (current != head);
+
         return false;
     }
 
