@@ -92,6 +92,10 @@ public class DoublyCircularLinkedList<T> {
     }
 
     public T get(int index) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+
         return getNode(index).data;
     }
 
