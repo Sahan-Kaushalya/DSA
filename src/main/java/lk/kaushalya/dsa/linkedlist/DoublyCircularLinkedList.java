@@ -6,15 +6,67 @@ public class DoublyCircularLinkedList<T> {
     private Node tail;
 
     public void add(T value) {
+        Node newNode = new Node(value);
 
+        if (head == null) {
+            head = tail = newNode;
+            head.previous = tail;
+            tail.next = head;
+
+        } else {
+            newNode.previous = tail;
+            newNode.next = head;
+
+            tail.next = newNode;
+            head.previous = newNode;
+
+            tail = newNode;
+        }
+        size++;
     }
 
     public void addFirst(T value) {
+        Node newNode = new Node(value);
+        if (head == null) {
+            head = tail = newNode;
+            head.previous = head;
+            head.next = head;
 
+        } else {
+            newNode.next = head;
+            newNode.previous = tail;
+
+            head.previous = newNode;
+            tail.next = newNode;
+
+            head = newNode;
+        }
+
+        size++;
     }
 
     public void add(T value, int index) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
 
+        if (index == 0) {
+            addFirst(value);
+            return;
+        }
+
+        if (index == size) {
+            add(value);
+            return;
+        }
+
+        Node current = getNode(index);
+        Node newNode = new Node(value);
+
+        current.previous.next = newNode;
+        current.previous = newNode;
+        
+        size++;
     }
 
     private Node getNode(int index) {
