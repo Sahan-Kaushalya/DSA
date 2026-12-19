@@ -63,9 +63,12 @@ public class DoublyCircularLinkedList<T> {
         Node current = getNode(index);
         Node newNode = new Node(value);
 
+        newNode.previous = current.previous;
+        newNode.next = current;
+
         current.previous.next = newNode;
         current.previous = newNode;
-        
+
         size++;
     }
 
