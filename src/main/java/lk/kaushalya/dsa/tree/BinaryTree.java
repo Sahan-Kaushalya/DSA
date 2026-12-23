@@ -79,7 +79,7 @@ public class BinaryTree {
     }
 
     // Test data for the binary tree
-    public void addTestData(){
+    public void addTestDataSet1(){
         root = new Node(1);
         root.left = new Node(2);
         root.left.left = new Node(4);
