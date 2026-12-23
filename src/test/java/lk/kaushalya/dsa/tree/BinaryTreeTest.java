@@ -3,17 +3,13 @@ package lk.kaushalya.dsa.tree;
 
 public class BinaryTreeTest {
     public static void main(String[] args) {
-        BinaryTree tree = new BinaryTree();
-//        tree.addLeft(1);
-//        tree.addLeft(2);
-//        tree.addRight(3);
-//
-//        System.out.println("Forward order:");
-//        tree.printForward(tree.root);
-//        System.out.println("\nReverse order:");
-//        tree.printReverse(tree.root);
+        BinaryTree<Integer> tree = new BinaryTree();
+        tree.insert(1);
+        tree.insert(2);
+        tree.insert(3);
+        tree.insert(4);
+        tree.insert(5);
 
-        tree.addTestDataSet1();
-        tree.InorderTraversal(tree.root);
+        tree.inOrderTraversal(); // Output: 4 2 5 1 3
     }
 }
