@@ -7,5 +7,10 @@ public class BinaryTreeTest {
         tree.add(10);
         tree.add(20);
         tree.add(30);
+
+        System.out.println("Forward order:");
+        tree.printForward(tree.root);
+        System.out.println("\nReverse order:");
+        tree.printReverse(tree.root);
     }
 }
