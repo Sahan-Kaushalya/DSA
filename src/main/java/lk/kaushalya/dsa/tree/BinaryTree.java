@@ -29,13 +29,47 @@ public class BinaryTree<T> {
         System.out.println();
     }
 
+    // Recursively perform in-order traversal of the binary tree
     private void inOrderTraversal(Node<T> node){
         if(node == null){
             return;
         }
+
          inOrderTraversal(node.left);
          System.out.print(node.data + " ");
          inOrderTraversal(node.right);
+    }
+
+    public  void preOrderTraversal() {
+        preOrderTraversal(root);
+        System.out.println();
+    }
+
+    // Recursively perform pre-order traversal of the binary tree
+    private void preOrderTraversal(Node<T> node){
+        if(node == null){
+            return;
+        }
+
+        System.out.print(node.data + " ");
+        preOrderTraversal(node.left);
+        preOrderTraversal(node.right);
+    }
+
+    public  void postOrderTraversal() {
+        postOrderTraversal(root);
+        System.out.println();
+    }
+
+    // Recursively perform post-order traversal of the binary tree
+    private void postOrderTraversal(Node<T> node){
+        if(node == null){
+            return;
+        }
+
+        postOrderTraversal(node.left);
+        postOrderTraversal(node.right);
+        System.out.print(node.data + " ");
     }
 
     class Node<T> {
