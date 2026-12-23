@@ -24,7 +24,26 @@ public class BinarySearchTree<T extends Comparable<T>> {
         return current;
     }
 
+    public void inOrder() {
+        StringBuilder result = new StringBuilder();
+        inOrder(root,result);
+        System.out.println(result);
+    }
 
+    private void inOrder(Node<T> current,StringBuilder result) {
+        if (current == null) {
+            return;
+        }
+
+        inOrder(current.left,result);
+
+        if(result.length() > 0) {
+            result.append(", ");
+        }
+
+        result.append(current.data);
+        inOrder(current.right,result);
+    }
 
     class Node<T> {
         private T data;
