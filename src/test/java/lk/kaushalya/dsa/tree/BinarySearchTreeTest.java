@@ -16,5 +16,8 @@ public class BinarySearchTreeTest {
 
         System.out.println("In-order Traversal:");
         tree.inOrder(); // output: 5, 10, 20, 30, 40, 50, 60, 70, 80, 100
+
+        System.out.println("Searching for 40: " + tree.search(40)); // output: true
+        System.out.println("Searching for 90: " + tree.search(90)); // output
     }
 }
