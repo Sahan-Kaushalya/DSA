@@ -1,7 +1,5 @@
 package lk.kaushalya.dsa.tree.sort;
 
-import lk.kaushalya.dsa.tree.BinaryTree;
-
 public class BST<T extends Comparable<T>> {
 
     private Node<T> root;
