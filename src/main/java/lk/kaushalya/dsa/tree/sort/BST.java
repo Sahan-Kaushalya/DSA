@@ -116,7 +116,8 @@ public class BST<T extends Comparable<T>> {
         } else if (result > 0) {
             current.right = deleteRec(current.right, value);
         } else {
-            if(current.left == null && current.right == null) {
+            
+            if (current.left == null && current.right == null) {
                 return null;
             }
 
@@ -138,7 +139,7 @@ public class BST<T extends Comparable<T>> {
     }
 
     // Check if the BST is empty
-    public boolean isEmpty(){
+    public boolean isEmpty() {
         return root == null;
     }
 
