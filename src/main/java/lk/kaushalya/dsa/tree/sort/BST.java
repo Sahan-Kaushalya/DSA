@@ -136,6 +136,11 @@ public class BST<T extends Comparable<T>> {
         return node;
     }
 
+    // Check if the BST is empty
+    public boolean isEmpty(){
+        return root == null;
+    }
+
     private static class Node<T> {
         T data;
         Node<T> left;
