@@ -9,6 +9,7 @@ public class BST<T extends Comparable<T>> {
         root = insertRec(root, value);
     }
 
+    // Recursive function to insert a new node into the BST
     private Node<T> insertRec(Node<T> node, T value) {
         if (node == null) {
             return new Node<>(value);
@@ -28,6 +29,7 @@ public class BST<T extends Comparable<T>> {
         return searchRec(root, value);
     }
 
+    // Recursive function to search for a value in the BST
     private boolean searchRec(Node<T> node, T value) {
         if (node == null) {
             return false;
@@ -98,47 +100,51 @@ public class BST<T extends Comparable<T>> {
         return current;
     }
 
-
     // Delete a node from the BST
     public void delete(T value) {
         root = deleteRec(root, value);
     }
 
-    private Node<T> deleteRec(Node<T> node, T value) {
-        if (node == null) {
+    private Node<T> deleteRec(Node<T> current, T value) {
+        if (current == null) {
             return null;
         }
 
-        int result = value.compareTo(node.data);
+        int result = value.compareTo(current.data);
         if (result < 0) {
-            node.left = deleteRec(node.left, value);
+            current.left = deleteRec(current.left, value);
         } else if (result > 0) {
-            node.right = deleteRec(node.right, value);
+            current.right = deleteRec(current.right, value);
         } else {
-            if(node.left == null && node.right == null) {
+            if(current.left == null && current.right == null) {
                 return null;
             }
 
             // Node to be deleted found
-            if (node.left == null) {
-                return node.right;
+            if (current.left == null) {
+                return current.right;
             }
-            if (node.right == null) {
-                return node.left;
+            if (current.right == null) {
+                return current.left;
             }
 
             // Node with two children: Get the inorder successor
-            Node<T> successor = findMin(node.right);
-            node.data = successor.data;
-            node.right = deleteRec(node.right, successor.data);
+            Node<T> successor = findMin(current.right);
+            current.data = successor.data;
+            current.right = deleteRec(current.right, successor.data);
         }
 
-        return node;
+        return current;
     }
 
     // Check if the BST is empty
     public boolean isEmpty(){
         return root == null;
+    }
+
+    // Clear the BST
+    public void clear() {
+        root = null;
     }
 
     private static class Node<T> {
