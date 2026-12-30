@@ -30,6 +30,22 @@ public class AVLTree {
         root = insert(root, value);
     }
 
+    // Right rotation (LL case)
+    private Node rotateRight(Node y) {
+        Node x = y.left;
+        Node temp = x.right;
+
+        // Perform rotation
+        x.right = y;
+        y.left = temp;
+
+        // Update heights
+        y.height = max(height(y.left), height(y.right)) + 1;
+        x.height = max(height(x.left), height(x.right)) + 1;
+
+        // Return new root
+        return x;
+    }
     private Node insert(Node node, int value) {
         if (node == null) {
             return new Node(value);
@@ -45,7 +61,7 @@ public class AVLTree {
         }
 
         node.height = 1 + max(height(node.left), height(node.right));
-        System.out.println("HEIGHT AFTER INSERTING " + value + ": " + node.height+" | BALANCE: " + getBalance(node));
+        System.out.println("HEIGHT AFTER INSERTING " + value + "| H -> " + node.height+" | BALANCE: " + getBalance(node));
 
         int balance = getBalance(node);
 

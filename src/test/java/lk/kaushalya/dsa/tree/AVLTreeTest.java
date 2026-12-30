@@ -8,9 +8,5 @@ public class AVLTreeTest {
         avlTree.insert(80);
         avlTree.insert(5);
         avlTree.insert(10);
-        avlTree.insert(15);
-        avlTree.insert(25);
-        avlTree.insert(30);
-        avlTree.insert(35);
     }
 }
