@@ -118,6 +118,48 @@ public class AVLTree {
         return node;
     }
 
+    // Perform in-order traversal of the AVL tree and print the elements
+    public void inOrder() {
+        StringBuilder result = new StringBuilder();
+        inOrder(root, result);
+        System.out.println(result);
+    }
+
+    private void inOrder(Node current, StringBuilder result) {
+        if (current == null) {
+            return;
+        }
+
+        inOrder(current.left, result);
+
+        if (result.length() > 0) {
+            result.append(", ");
+        }
+
+        result.append(current.data);
+        inOrder(current.right, result);
+    }
+
+    // Perform pre-order traversal of the AVL tree and print the elements
+    public void preOrder() {
+        StringBuilder result = new StringBuilder();
+        preOrder(root, result);
+        System.out.println(result);
+    }
+
+    private void preOrder(Node current, StringBuilder result) {
+        if (current == null) {
+            return;
+        }
+
+        if (result.length() > 0) {
+            result.append(", ");
+        }
+
+        result.append(current.data);
+        preOrder(current.left, result);
+        preOrder(current.right, result);
+    }
     class Node {
         int data;
         int height;
