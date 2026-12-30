@@ -195,8 +195,62 @@ public class AVLTree {
                 } else {
                     node = temp;
                 }
+            } else {
+                Node temp = findMin(node.right);
+                node.data = temp.data;
+                node.right = delete(node.right, temp.data);
             }
         }
+
+        if (node == null) {
+            return null;
+        }
+
+        node.height = 1 + max(height(node.left), height(node.right));
+
+        int balance = getBalance(node);
+
+        // LL case
+        if (balance > 1 && getBalance(node.left) >= 0) {
+            node = rotateRight(node);
+            System.out.println(">>>> Rotating RIGHT for LL case after deleting " + value + " -> Balance: " + getBalance(node));
+        }
+
+        // LR case
+        if (balance > 1 && getBalance(node.left) < 0) {
+            node.left = rotateLeft(node.left);
+            node = rotateRight(node);
+            System.out.println(">>>> Rotating LEFT, then RIGHT for LR case after deleting " + value + " -> Balance: " + getBalance(node));
+        }
+
+        // RR case
+        if (balance < -1 && getBalance(node.right) <= 0) {
+            node = rotateLeft(node);
+            System.out.println(">>>> Rotating LEFT for RR case after deleting " + value + " -> Balance: " + getBalance(node));
+        }
+
+        // RL case
+        if (balance < -1 && getBalance(node.right) > 0) {
+            node.right = rotateRight(node.right);
+            node = rotateLeft(node);
+            System.out.println(">>>> Rotating RIGHT, then LEFT for RL case after deleting " + value + " -> Balance: " + getBalance(node));
+        }
+
+        return node;
+    }
+
+    // Find the node with the minimum value in the AVL tree
+    private Node findMin(Node current) {
+        if (current == null) {
+            return null;
+        }
+
+        while (current.left != null) {
+            current = current.left;
+        }
+
+        System.out.println("Minimum value : " + current.data);
+        return current;
     }
 
     class Node {
