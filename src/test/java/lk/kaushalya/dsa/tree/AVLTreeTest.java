@@ -20,11 +20,12 @@ public class AVLTreeTest {
         System.out.println("AVL Tree Pre-Order Traversal:");
         avlTree.preOrder();
 
-        avlTree.delete(20);
-        System.out.println("AVL Tree In-Order Traversal after deleting 20:");
+        avlTree.delete(50);
+        System.out.println("AVL Tree In-Order Traversal after deleting 50:");
         avlTree.inOrder();
 
-        System.out.println("AVL Tree Pre-Order Traversal after deleting 20:");
-        avlTree.preOrder();
+        avlTree.delete(22);
+        System.out.println("AVL Tree In-Order Traversal after deleting 22:");
+        avlTree.inOrder();
     }
 }
