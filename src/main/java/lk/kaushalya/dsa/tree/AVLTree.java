@@ -79,40 +79,40 @@ public class AVLTree {
         }
 
         node.height = 1 + max(height(node.left), height(node.right));
-        System.out.println("HEIGHT AFTER INSERTING " + value + "| H -> " + node.height+" | BALANCE: " + getBalance(node));
+        System.out.println("HEIGHT AFTER INSERTING " + value + "| H -> " + node.height + " | BALANCE: " + getBalance(node));
 
         int balance = getBalance(node);
 
         // LL case
-        if(balance > 1 && value < node.left.data) {
+        if (balance > 1 && value < node.left.data) {
             // rotate RIGHT
             node = rotateRight(node);
-            System.out.println(">>>> Rotating RIGHT for LL case after inserting " + value +" -> Balance: " + getBalance(node));
+            System.out.println(">>>> Rotating RIGHT for LL case after inserting " + value + " -> Balance: " + getBalance(node));
         }
 
         // RR case
-        if(balance < -1 && value > node.right.data) {
+        if (balance < -1 && value > node.right.data) {
             // rotate LEFT
             node = rotateLeft(node);
-            System.out.println(">>>> Rotating LEFT for RR case after inserting " + value +" -> Balance: " + getBalance(node));
+            System.out.println(">>>> Rotating LEFT for RR case after inserting " + value + " -> Balance: " + getBalance(node));
         }
 
         // LR case
-        if(balance > 1 && value > node.left.data){
+        if (balance > 1 && value > node.left.data) {
             // 1st rotate LEFT
             node.left = rotateLeft(node.left);
             // 2nd rotate RIGHT
             node = rotateRight(node);
-            System.out.println(">>>> Rotating LEFT, then RIGHT for LR case after inserting " + value +" -> Balance: " + getBalance(node));
+            System.out.println(">>>> Rotating LEFT, then RIGHT for LR case after inserting " + value + " -> Balance: " + getBalance(node));
         }
 
         //RL case
-        if(balance < -1 && value < node.right.data){
+        if (balance < -1 && value < node.right.data) {
             // 1st rotate RIGHT
             node.right = rotateRight(node.right);
             // 2nd rotate LEFT
             node = rotateLeft(node);
-            System.out.println(">>>> Rotating RIGHT, then LEFT for RL case after inserting " + value +" -> Balance: " + getBalance(node));
+            System.out.println(">>>> Rotating RIGHT, then LEFT for RL case after inserting " + value + " -> Balance: " + getBalance(node));
         }
 
         return node;
@@ -160,6 +160,45 @@ public class AVLTree {
         preOrder(current.left, result);
         preOrder(current.right, result);
     }
+
+    // Delete a node from the AVL tree
+    public void delete(int value) {
+        root = delete(root, value);
+    }
+
+    private Node delete(Node node, int value) {
+        if (node == null) {
+            return null;
+        }
+
+        if (value < node.data) {
+            node.left = delete(node.left, value);
+        } else if (value > node.data) {
+            node.right = delete(node.right, value);
+        } else {
+
+            // No child or one child
+            if (node.left == null || node.right == null) {
+
+                Node temp;
+
+                // One child case
+                if (node.left != null) {
+                    temp = node.left;
+                } else {
+                    temp = node.right;
+                }
+
+                // No child case
+                if (temp == null) {
+                    node = null;
+                } else {
+                    node = temp;
+                }
+            }
+        }
+    }
+
     class Node {
         int data;
         int height;
