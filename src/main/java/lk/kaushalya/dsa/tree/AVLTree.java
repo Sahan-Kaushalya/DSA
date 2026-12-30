@@ -86,27 +86,33 @@ public class AVLTree {
         // LL case
         if(balance > 1 && value < node.left.data) {
             // rotate RIGHT
-            System.out.println(">>>> Rotating RIGHT for LL case after inserting " + value);
+            node = rotateRight(node);
+            System.out.println(">>>> Rotating RIGHT for LL case after inserting " + value +" -> Balance: " + getBalance(node));
         }
 
         // RR case
         if(balance < -1 && value > node.right.data) {
             // rotate LEFT
-            System.out.println(">>>> Rotating LEFT for RR case after inserting " + value);
+            node = rotateLeft(node);
+            System.out.println(">>>> Rotating LEFT for RR case after inserting " + value +" -> Balance: " + getBalance(node));
         }
 
         // LR case
         if(balance > 1 && value > node.left.data){
             // 1st rotate LEFT
+            node.left = rotateLeft(node.left);
             // 2nd rotate RIGHT
-            System.out.println(">>>> Rotating LEFT, then RIGHT for LR case after inserting " + value);
+            node = rotateRight(node);
+            System.out.println(">>>> Rotating LEFT, then RIGHT for LR case after inserting " + value +" -> Balance: " + getBalance(node));
         }
 
         //RL case
         if(balance < -1 && value < node.right.data){
             // 1st rotate RIGHT
+            node.right = rotateRight(node.right);
             // 2nd rotate LEFT
-            System.out.println(">>>> Rotating RIGHT, then LEFT for RL case after inserting " + value);
+            node = rotateLeft(node);
+            System.out.println(">>>> Rotating RIGHT, then LEFT for RL case after inserting " + value +" -> Balance: " + getBalance(node));
         }
 
         return node;
