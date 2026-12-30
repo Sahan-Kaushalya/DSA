@@ -46,6 +46,24 @@ public class AVLTree {
         // Return new root
         return x;
     }
+
+    // Left rotation (RR case)
+    private Node rotateLeft(Node x) {
+        Node y = x.right;
+        Node temp = y.left;
+
+        // Perform rotation
+        y.left = x;
+        x.right = temp;
+
+        // Update heights
+        x.height = max(height(x.left), height(x.right)) + 1;
+        y.height = max(height(y.left), height(y.right)) + 1;
+
+        // Return new root
+        return y;
+    }
+
     private Node insert(Node node, int value) {
         if (node == null) {
             return new Node(value);
