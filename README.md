@@ -13,6 +13,7 @@ A Java 17 collection of fundamental data structures and algorithms, implemented 
 ## Table of Contents
 
 - [Included Data Structures](#included-data-structures)
+- [Theory](#theory)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
 - [Building the Project](#building-the-project)
@@ -62,6 +63,172 @@ A Java 17 collection of fundamental data structures and algorithms, implemented 
 | [`AVLTree`](src/main/java/lk/kaushalya/dsa/tree/AVLTree.java) | `lk.kaushalya.dsa.tree` | Self-balancing AVL tree |
 | [`BST`](src/main/java/lk/kaushalya/dsa/tree/sort/BST.java) | `lk.kaushalya.dsa.tree.sort` | Generic BST supporting search, find-min, find-max, delete, and clear |
 | [`BSTComparator`](src/main/java/lk/kaushalya/dsa/tree/sort/BSTComparator.java) | `lk.kaushalya.dsa.tree.sort` | Comparator-based generic binary search tree |
+
+## Theory
+
+> **n** represents the number of elements currently stored in a data structure.
+
+### Array
+
+An array stores elements in contiguous memory locations and identifies each element by an index. This repository's `Array` implementation is fixed in capacity and performs operations by shifting elements when data is inserted or removed.
+
+| Operation | Average Complexity | Description |
+|---|---:|---|
+| Access by index | O(1) | Directly calculates and reads the element location |
+| Add at end | O(1) | Inserts when the fixed capacity is not full |
+| Insert at index | O(n) | Existing elements are shifted to make space |
+| Remove / delete | O(n) | Elements after the removed index are shifted |
+| Linear search | O(n) | Elements are checked sequentially |
+
+**Key idea:** Arrays provide fast indexed access, but insertion and deletion in the middle can be expensive.
+
+### Stack
+
+A stack follows the **Last-In, First-Out (LIFO)** principle. The most recently added element is the first one to leave. This implementation automatically doubles its array capacity when it becomes full.
+
+| Operation | Complexity | Description |
+|---|---:|---|
+| Push | Amortized O(1) | Adds an element to the top |
+| Pop | O(1) | Removes the top element |
+| Peek | O(1) | Views the top element without removing it |
+| Search | O(n) | Not a primary stack operation |
+
+**Key idea:** Stacks are useful for function calls, expression evaluation, undo systems, parsing, and backtracking.
+
+### Queues
+
+A queue follows the **First-In, First-Out (FIFO)** principle: the element inserted first is removed first.
+
+#### Simple Queue
+
+A simple queue uses a fixed array and maintains front and rear positions.
+
+| Operation | Complexity |
+|---|---:|
+| Enqueue | O(1) |
+| Dequeue | O(1) |
+| Peek | O(1) |
+
+#### Circular Queue
+
+A circular queue connects the end of the array back to the beginning, reusing space released by dequeue operations.
+
+| Operation | Complexity |
+|---|---:|
+| Enqueue | O(1) |
+| Dequeue | O(1) |
+| Peek | O(1) |
+
+#### Deque
+
+A **double-ended queue** allows insertion and deletion at both the front and rear. It can behave as a stack or a queue depending on which operations are used.
+
+| Operation | Complexity |
+|---|---:|
+| Insert/Delete at front | O(1) |
+| Insert/Delete at rear | O(1) |
+
+#### Priority Queue
+
+A priority queue removes elements according to priority rather than strictly by insertion order. This repository assigns a priority when enqueueing and dequeues the next highest-priority item first.
+
+| Operation | Complexity | Description |
+|---|---:|---|
+| Enqueue | O(1) | Adds an element and its priority |
+| Dequeue | O(n) | Finds the element with the required priority |
+
+### Linked Lists
+
+A linked list contains nodes that store data and references to other nodes. Unlike arrays, it does not require contiguous memory, and elements can be inserted or removed without shifting all remaining elements.
+
+#### Singly Linked List
+
+Each node contains data and a link to the next node. Traversal is possible in only one direction.
+
+| Operation | Complexity |
+|---|---:|
+| Access by index | O(n) |
+| Insert at beginning | O(1) |
+| Insert at end | O(n) |
+| Remove first | O(1) |
+| Remove end | O(n) |
+| Search | O(n) |
+
+#### Doubly Linked List
+
+Each node contains links to both the previous and next nodes. This enables bidirectional traversal and simplifies operations near the last node.
+
+| Operation | Complexity |
+|---|---:|
+| Access by index | O(n) |
+| Insert at beginning/end | O(1) |
+| Remove first/last | O(1) |
+| Search | O(n) |
+
+#### Circular Linked Lists
+
+In circular singly and doubly linked lists, the last node points back to the first node. This makes circular traversal possible and is useful for repeated cycles, such as round-robin scheduling.
+
+| Operation | Complexity |
+|---|---:|
+| Access | O(n) |
+| Insert at beginning | O(1) |
+| Insert at end | O(n) |
+| Remove | O(n) for a searched index |
+| Search | O(n) |
+
+### Binary Tree
+
+A binary tree is a hierarchical structure in which every node can have at most two children: a left child and a right child.
+
+Common traversal methods are:
+
+- **In-order:** left subtree, root, right subtree
+- **Pre-order:** root, left subtree, right subtree
+- **Post-order:** left subtree, right subtree, root
+
+| Operation | Worst-Case Complexity | Description |
+|---|---:|---|
+| Search | O(n) | A general binary tree does not require ordered values |
+| Insert | O(n) | Traversal may be needed to find the insertion position |
+| Traversal | O(n) | Every node is visited once |
+| Height | O(n) | The full tree may need to be examined |
+
+### Binary Search Tree
+
+A binary search tree maintains an ordering rule: for a node, all values in the left subtree are smaller and all values in the right subtree are greater according to the chosen comparison.
+
+| Operation | Average | Worst Case |
+|---|---:|---:|
+| Search | O(log n) | O(n) |
+| Insert | O(log n) | O(n) |
+| Delete | O(log n) | O(n) |
+
+The worst case occurs when the tree becomes skewed, such as inserting values in sorted order.
+
+### AVL Tree
+
+An AVL tree is a height-balanced binary search tree. After insertion or deletion, it calculates node balance factors and performs rotations to keep the height difference between left and right subtrees at most one.
+
+| Operation | Complexity |
+|---|---:|
+| Search | O(log n) |
+| Insert | O(log n) |
+| Delete | O(log n) |
+| Traversal | O(n) |
+
+**Key idea:** AVL balancing provides guaranteed logarithmic search, insertion, and deletion, at the cost of extra work for rotations.
+
+### BST with Sorting and Comparator Support
+
+The repository also contains `BST` and `BSTComparator` implementations for ordered data. `BST` uses comparable values, while `BSTComparator` allows custom comparison logic.
+
+| Operation | Average | Worst Case |
+|---|---:|---:|
+| Search | O(log n) | O(n) |
+| Insert | O(log n) | O(n) |
+| Delete | O(log n) | O(n) |
+| Find minimum/maximum | O(log n) | O(n) |
 
 ## Project Structure
 
